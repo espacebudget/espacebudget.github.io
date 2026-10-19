@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7e9e7">
+<title>Mon Argent — Mon budget, mes projets</title>
+<style>
+:root{--bg:#fbf7f4;--paper:#fffdfb;--pink:#f0d6d3;--pink2:#e8bcb8;--rose:#a45e63;--ink:#302b2b;--muted:#817777;--line:#eee3df;--green:#557e68;--shadow:0 12px 35px #6c49400d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1240px;margin:auto;padding:22px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:21px;letter-spacing:-.5px}.logo{width:43px;height:43px;border-radius:15px;background:var(--pink);display:grid;place-items:center;color:var(--rose);font-size:23px}.brand small{display:block;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.4px}.top-actions{display:flex;gap:8px}.pill{border:1px solid var(--line);border-radius:999px;padding:9px 14px;background:var(--paper);color:var(--ink)}.pill.primary{background:var(--ink);color:white;border-color:var(--ink)}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:25px}.sidebar{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:17px;height:max-content;position:sticky;top:16px}.side-label{font-size:10px;letter-spacing:1.5px;color:var(--muted);font-weight:800;margin:7px 10px 12px}.nav{display:flex;align-items:center;gap:12px;width:100%;padding:12px 13px;margin:3px 0;border:0;border-radius:13px;background:transparent;text-align:left;color:#746a69}.nav span:first-child{font-size:18px;width:22px;text-align:center}.nav.active,.nav:hover{background:#f8e9e6;color:var(--rose);font-weight:700}.side-note{margin-top:22px;padding:15px;border-radius:15px;background:#f8efeb;font-size:12px;color:#796866}.side-note b{display:block;font-size:13px;margin-bottom:5px;color:var(--ink)}main{min-width:0}.page{display:none;animation:fade .2s ease}.page.active{display:block}@keyframes fade{from{opacity:.4;transform:translateY(3px)}to{opacity:1;transform:none}}.eyebrow{text-transform:uppercase;font-size:11px;font-weight:800;letter-spacing:1.6px;color:var(--rose);margin:0 0 7px}.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin:5px 0 22px}.page-head h1{font-size:clamp(26px,3vw,36px);line-height:1.15;letter-spacing:-1.2px;margin:0}.page-head p{margin:8px 0 0;color:var(--muted)}.date-chip{background:#f4e5e1;border-radius:999px;padding:9px 13px;font-size:12px;color:#80565a;white-space:nowrap}.hero{background:linear-gradient(120deg,#f3ded9,#f8e9e2 60%,#eee0dc);border-radius:24px;padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:18px;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #ffffff9c;border-radius:50%;right:9%;top:-120px;box-shadow:0 0 0 22px #ffffff20,0 0 0 48px #ffffff15}.hero h2{font-size:clamp(22px,3vw,30px);line-height:1.2;letter-spacing:-.7px;margin:0 0 9px;max-width:520px}.hero p{color:#735f5d;margin:0;max-width:520px}.hero-mark{z-index:1;background:#fff9;border:1px solid #fff9;border-radius:22px;width:94px;height:94px;display:grid;place-items:center;font-size:42px;flex-shrink:0}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:18px}.stat,.card{background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:18px;box-shadow:var(--shadow)}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;gap:8px}.stat-icon{width:31px;height:31px;border-radius:11px;background:#f8eae6;display:grid;place-items:center;font-size:15px}.stat strong{display:block;font-size:clamp(19px,2vw,26px);letter-spacing:-.7px;margin:12px 0 5px}.stat small{color:var(--muted);font-size:11px}.positive{color:var(--green)!important}.negative{color:var(--rose)!important}.content-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-bottom:17px}.card{padding:21px}.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:17px}.card h3{font-size:16px;margin:0;letter-spacing:-.3px}.card-sub{font-size:12px;color:var(--muted);margin-top:4px}.text-btn{border:0;background:transparent;color:var(--rose);font-size:12px;font-weight:800;padding:5px}.bar-wrap{display:grid;gap:16px}.bar-label{display:flex;justify-content:space-between;gap:10px;font-size:12px;margin-bottom:7px}.bar-label span:last-child{font-weight:700}.track{height:9px;background:#f2e9e5;border-radius:99px;overflow:hidden}.fill{height:100%;border-radius:99px;transition:width .25s}.fill.income{background:#7c9e8a}.fill.expense{background:#d79b96}.fill.save{background:#b99ac6}.donut-wrap{display:flex;align-items:center;justify-content:center;gap:22px;padding:8px 0}.donut{width:140px;height:140px;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(#7c9e8a 0 40%,#d79b96 40% 70%,#e9dfda 70% 100%)}.donut:after{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--paper)}.donut-inner{position:relative;z-index:1;text-align:center}.donut-inner b{font-size:22px;display:block}.donut-inner small{font-size:10px;color:var(--muted)}.legend{display:grid;gap:12px;font-size:12px}.legend div{display:flex;align-items:center;gap:8px}.dot{width:9px;height:9px;border-radius:50%;display:inline-block}.activity{display:grid;gap:0}.activity-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.activity-row:last-child{border:0}.activity-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:13px;background:#f8efeb;font-size:18px}.activity-info{flex:1;min-width:0}.activity-info b{font-size:13px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.activity-info small{font-size:11px;color:var(--muted)}.amount{font-size:13px;font-weight:800;white-space:nowrap}.empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:grid;gap:6px}.field label{font-size:12px;font-weight:700;color:#655a59}.field input,.field select{width:100%;border:1px solid #e8dcd7;border-radius:11px;padding:11px 12px;background:#fffdfa;outline:none;color:var(--ink)}.field input:focus,.field select:focus{border-color:var(--pink2);box-shadow:0 0 0 3px #f0d6d344}.field.full{grid-column:1/-1}.form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.btn{border:1px solid var(--line);background:#fffdfa;border-radius:11px;padding:11px 15px;font-weight:700;color:var(--ink)}.btn.primary{background:var(--rose);border-color:var(--rose);color:white}.btn:hover{filter:brightness(.98);transform:translateY(-1px)}.table-wrap{overflow-x:auto}.table{width:100%;border-collapse:collapse;font-size:13px}.table th{text-align:left;font-size:11px;color:var(--muted);font-weight:700;padding:11px 8px;border-bottom:1px solid var(--line)}.table td{padding:13px 8px;border-bottom:1px solid var(--line);white-space:nowrap}.table tr:last-child td{border:0}.delete{border:0;background:#f8e9e6;color:var(--rose);border-radius:8px;padding:6px 9px;font-size:12px}.goal-list{display:grid;gap:13px}.goal{padding:17px;border:1px solid var(--line);border-radius:15px;background:#fffdfa}.goal-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.goal-name{display:flex;align-items:center;gap:10px}.goal-emoji{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:#f8eae6;font-size:21px}.goal-name b{display:block;font-size:14px}.goal-name small{color:var(--muted);font-size:11px}.goal-number{text-align:right;font-weight:800;font-size:14px}.goal-number small{display:block;color:var(--muted);font-weight:500;font-size:11px}.goal .track{margin:15px 0 8px}.goal-bottom{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}.goal-bottom b{color:var(--rose)}.car-result{background:#f7e9e5;border-radius:16px;padding:19px;margin-top:17px}.car-result .big{font-size:30px;letter-spacing:-1px;font-weight:850;margin:3px 0}.car-result p{margin:0;color:#7b6260;font-size:12px}.car-breakdown{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px}.mini-stat{background:#fffaf8;border:1px solid var(--line);padding:13px;border-radius:13px}.mini-stat small{color:var(--muted);display:block;font-size:11px}.mini-stat b{display:block;margin-top:5px;font-size:16px}.tips-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.tip{border:1px solid var(--line);border-radius:17px;padding:19px;background:var(--paper)}.tip-icon{font-size:23px;margin-bottom:10px}.tip h3{font-size:15px;margin:0 0 7px}.tip p{font-size:13px;color:var(--muted);margin:0}.tip .tag{display:inline-block;margin-top:12px;font-size:10px;background:#f8e9e6;color:var(--rose);padding:5px 8px;border-radius:999px;font-weight:800}.callout{border-left:3px solid var(--pink2);background:#fbf0ec;padding:13px 15px;border-radius:0 12px 12px 0;color:#735e5b;font-size:12px;margin-top:15px}.footer{text-align:center;color:#a09591;font-size:11px;padding:24px 0 10px}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#302b2b;color:white;padding:12px 17px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:20;box-shadow:var(--shadow)}.toast.show{opacity:1;transform:translate(-50%,0)}.mobile-nav{display:none}
+@media(max-width:950px){.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;gap:5px;overflow-x:auto;padding:8px;border-radius:15px}.side-label,.side-note{display:none}.nav{min-width:max-content;width:auto;padding:10px 12px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.content-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.app{padding:13px}.topbar{margin-bottom:15px}.brand{font-size:18px}.top-actions .pill:first-child{display:none}.layout{gap:13px}.sidebar{gap:1px}.nav{font-size:12px;padding:9px}.nav span:first-child{display:none}.hero{padding:22px 20px}.hero-mark{width:60px;height:60px;font-size:28px;border-radius:17px}.hero p{font-size:13px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:21px}.stat-top{font-size:11px}.stat-icon{width:27px;height:27px}.card{padding:16px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.tips-grid{grid-template-columns:1fr}.page-head{align-items:flex-start;flex-direction:column}.date-chip{display:none}.donut-wrap{gap:13px}.donut{width:120px;height:120px}.donut:after{inset:12px}.car-breakdown{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><div class="logo">₿</div><div>mon argent<small>MON BUDGET, MES PROJETS</small></div></div>
+  <div class="top-actions"><button class="pill" id="resetBtn" title="Recommencer avec les données de démonstration">↻ Réinitialiser</button><button class="pill primary" onclick="showPage('revenus')">+ Mon budget</button></div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+  <div class="side-label">ESPACE PERSONNEL</div>
+  <button class="nav active" data-page="accueil"><span>⌂</span><span>Vue d'ensemble</span></button>
+  <button class="nav" data-page="revenus"><span>↗</span><span>Mes revenus</span></button>
+  <button class="nav" data-page="depenses"><span>↘</span><span>Mes dépenses</span></button>
+  <button class="nav" data-page="epargne"><span>◎</span><span>Mes objectifs</span></button>
+  <button class="nav" data-page="voiture"><span>⌁</span><span>Première voiture</span></button>
+  <button class="nav" data-page="conseils"><span>✧</span><span>Conseils pratiques</span></button>
+  <div class="side-note"><b>Un petit pas à la fois ✿</b>Comprendre ton argent aujourd'hui peut t'aider à réaliser tes projets demain.</div>
+</aside>
+<main>
+<section class="page active" id="page-accueil">
+  <div class="page-head"><div><p class="eyebrow">TON ESPACE FINANCIER</p><h1>Allô, bienvenue ! ✿</h1><p>Voici un aperçu de ton budget ce mois-ci.</p></div><div class="date-chip" id="today"></div></div>
+  <div class="hero"><div><p class="eyebrow">PETITS GESTES, GRANDS PROJETS</p><h2>Ton argent. Tes choix. Ton avenir.</h2><p>Un endroit simple pour comprendre tes revenus, planifier tes dépenses et avancer vers tes objectifs.</p></div><div class="hero-mark">🌷</div></div>
+  <div class="stats">
+    <div class="stat"><div class="stat-top">Revenus bruts <span class="stat-icon">↗</span></div><strong id="statIncome">$0</strong><small>Estimés pour ce mois</small></div>
+    <div class="stat"><div class="stat-top">Dépenses <span class="stat-icon">↘</span></div><strong id="statExpenses">$0</strong><small>Achats enregistrés</small></div>
+    <div class="stat"><div class="stat-top">Épargne prévue <span class="stat-icon">◎</span></div><strong id="statSavings">$0</strong><small>Pour tes objectifs</small></div>
+    <div class="stat"><div class="stat-top">Disponible estimé <span class="stat-icon">✧</span></div><strong id="statRemaining">$0</strong><small>Avant retenues sur le salaire</small></div>
+  </div>
+  <div class="content-grid">
+    <div class="card"><div class="card-head"><div><h3>Mon budget en un coup d'œil</h3><div class="card-sub">Comment ton revenu est réparti</div></div><button class="text-btn" onclick="showPage('revenus')">Modifier ↗</button></div>
+      <div class="bar-wrap">
+        <div><div class="bar-label"><span>Revenu mensuel brut</span><span id="barIncomeLabel">$0</span></div><div class="track"><div class="fill income" id="barIncome" style="width:100%"></div></div></div>
+        <div><div class="bar-label"><span>Dépenses</span><span id="barExpenseLabel">$0</span></div><div class="track"><div class="fill expense" id="barExpense" style="width:0%"></div></div></div>
+        <div><div class="bar-label"><span>Épargne prévue</span><span id="barSaveLabel">$0</span></div><div class="track"><div class="fill save" id="barSave" style="width:0%"></div></div></div>
+      </div>
+      <div class="callout">Astuce : commence par noter tes dépenses pendant quelques semaines. Tu verras plus facilement où va ton argent.</div>
+    </div>
+    <div class="card"><div class="card-head"><div><h3>Répartition</h3><div class="card-sub">Une vue simplifiée de ton budget</div></div></div>
+      <div class="donut-wrap"><div class="donut" id="donut"><div class="donut-inner"><b id="donutPercent">0%</b><small>utilisé</small></div></div><div class="legend"><div><i class="dot" style="background:#7c9e8a"></i>Revenu</div><div><i class="dot" style="background:#d79b96"></i>Dépenses</div><div><i class="dot" style="background:#e9dfda"></i>Disponible</div></div></div>
+    </div>
+  </div>
+  <div class="card"><div class="card-head"><div><h3>Dernières dépenses</h3><div class="card-sub">Tes achats les plus récents</div></div><button class="text-btn" onclick="showPage('depenses')">Voir tout ↗</button></div><div class="activity" id="recentActivity"></div></div>
+</section>
+
+<section class="page" id="page-revenus">
+  <div class="page-head"><div><p class="eyebrow">MES ENTRÉES D'ARGENT</p><h1>Mes revenus 💼</h1><p>Estime tes revenus à partir de ton emploi ou d'autres sources.</p></div></div>
+  <div class="content-grid">
+    <div class="card"><div class="card-head"><div><h3>Calculateur de salaire</h3><div class="card-sub">Change les valeurs pour voir le résultat.</div></div></div>
+      <div class="form-grid">
+        <div class="field"><label for="wage">Salaire horaire ($)</label><input id="wage" type="number" min="0" step=".25" value="16.10"></div>
+        <div class="field"><label for="hours">Heures par semaine</label><input id="hours" type="number" min="0" max="168" step=".5" value="15"></div>
+        <div class="field"><label for="weeks">Semaines par mois (moyenne)</label><input id="weeks" type="number" min="0" max="5" step=".01" value="4.33"></div>
+        <div class="field"><label for="otherIncome">Autres revenus mensuels ($)</label><input id="otherIncome" type="number" min="0" step=".01" value="0"></div>
+      </div>
+      <div class="form-actions"><button class="btn primary" id="saveIncome">Enregistrer mes revenus</button></div>
+      <div class="callout">Le résultat est une estimation brute : les retenues, les vacances, les heures variables et les autres revenus peuvent changer le montant réellement reçu.</div>
+    </div>
+    <div class="card"><div class="card-head"><div><h3>Ton estimation</h3><div class="card-sub">Basée sur les valeurs entrées</div></div></div>
+      <div class="bar-wrap">
+        <div class="mini-stat"><small>Par semaine</small><b id="weeklyIncome">$0</b></div>
+        <div class="mini-stat"><small>Par mois (brut)</small><b id="monthlyIncome">$0</b></div>
+        <div class="mini-stat"><small>Par année (brut)</small><b id="yearlyIncome">$0</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-depenses">
+  <div class="page-head"><div><p class="eyebrow">OÙ VA MON ARGENT ?</p><h1>Mes dépenses 🧾</h1><p>Ajoute tes achats pour suivre ton budget plus facilement.</p></div></div>
+  <div class="content-grid">
+    <div class="card"><div class="card-head"><div><h3>Ajouter une dépense</h3><div class="card-sub">Exemple : lunch, autobus, sortie ou abonnement.</div></div></div>
+      <form id="expenseForm">
+        <div class="form-grid">
+          <div class="field full"><label for="expenseName">Nom de la dépense</label><input id="expenseName" required maxlength="70" placeholder="Ex. : lunch avec des amis"></div>
+          <div class="field"><label for="expenseAmount">Montant ($)</label><input id="expenseAmount" type="number" required min=".01" step=".01" placeholder="12.50"></div>
+          <div class="field"><label for="expenseCategory">Catégorie</label><select id="expenseCategory"><option>🍔 Nourriture</option><option>🚌 Transport</option><option>👕 Vêtements</option><option>🎉 Sorties</option><option>📱 Abonnements</option><option>🎓 École</option><option>✨ Autre</option></select></div>
+          <div class="field full"><label for="expenseDate">Date</label><input id="expenseDate" type="date" required></div>
+        </div>
+        <div class="form-actions"><button class="btn primary" type="submit">+ Ajouter la dépense</button></div>
+      </form>
+    </div>
+    <div class="card"><div class="card-head"><div><h3>Résumé des dépenses</h3><div class="card-sub">Selon les dépenses enregistrées</div></div></div><div class="mini-stat"><small>Total enregistré</small><b id="expenseTotal">$0</b></div><div class="mini-stat" style="margin-top:10px"><small>Nombre de dépenses</small><b id="expenseCount">0</b></div><div class="callout">Les dépenses d'exemple peuvent être supprimées. Les entrées restent dans ce navigateur si le stockage local est disponible.</div></div>
+  </div>
+  <div class="card"><div class="card-head"><div><h3>Historique</h3><div class="card-sub">Gère les dépenses que tu as ajoutées.</div></div><button class="text-btn" id="clearExpenses">Tout effacer</button></div><div class="table-wrap"><table class="table"><thead><tr><th>DÉPENSE</th><th>CATÉGORIE</th><th>DATE</th><th>MONTANT</th><th></th></tr></thead><tbody id="expenseTable"></tbody></table></div></div>
+</section>
+
+<section class="page" id="page-epargne">
+  <div class="page-head"><div><p class="eyebrow">UN OBJECTIF À LA FOIS</p><h1>Mes objectifs ✨</h1><p>Donne un nom à ton projet et suis ta progression.</p></div></div>
+  <div class="content-grid">
+    <div class="card"><div class="card-head"><div><h3>Créer un objectif</h3><div class="card-sub">Choisis un montant qui te convient.</div></div></div>
+      <form id="goalForm"><div class="form-grid">
+        <div class="field full"><label for="goalName">Nom de l'objectif</label><input id="goalName" required maxlength="60" placeholder="Ex. : ordinateur, voyage, permis"></div>
+        <div class="field"><label for="goalTarget">Montant visé ($)</label><input id="goalTarget" type="number" min="1" step=".01" required placeholder="1000"></div>
+        <div class="field"><label for="goalCurrent">Déjà économisé ($)</label><input id="goalCurrent" type="number" min="0" step=".01" value="0" required></div>
+      </div><div class="form-actions"><button class="btn primary" type="submit">+ Créer l'objectif</button></div></form>
+    </div>
+    <div class="card"><div class="card-head"><div><h3>Une méthode simple</h3><div class="card-sub">Pour rester motivé sans te mettre de pression.</div></div></div><div class="activity"><div class="activity-row"><div class="activity-icon">①</div><div class="activity-info"><b>Choisis un objectif clair</b><small>Un montant et une raison qui comptent pour toi.</small></div></div><div class="activity-row"><div class="activity-icon">②</div><div class="activity-info"><b>Décide d'un rythme réaliste</b><small>Tiens compte de tes dépenses et de tes besoins.</small></div></div><div class="activity-row"><div class="activity-icon">③</div><div class="activity-info"><b>Fais le point régulièrement</b><small>Tu peux ajuster ton objectif en tout temps.</small></div></div></div></div>
+  </div>
+  <div class="card"><div class="card-head"><div><h3>Tous mes objectifs</h3><div class="card-sub">Mets à jour le montant économisé au fil du temps.</div></div></div><div class="goal-list" id="goalList"></div></div>
+</section>
+
+<section class="page" id="page-voiture">
+  <div class="page-head"><div><p class="eyebrow">PLANIFIER AVANT D'ACHETER</p><h1>Ma première voiture 🚗</h1><p>Le prix du véhicule n'est qu'une partie du budget à prévoir.</p></div></div>
+  <div class="content-grid">
+    <div class="card"><div class="card-head"><div><h3>Estime les coûts mensuels</h3><div class="card-sub">Entre des montants approximatifs pour ton scénario.</div></div></div>
+      <div class="form-grid">
+        <div class="field"><label for="carPrice">Prix du véhicule ($)</label><input id="carPrice" type="number" min="0" step="100" value="12000"></div>
+        <div class="field"><label for="carDown">Mise de fonds ($)</label><input id="carDown" type="number" min="0" step="100" value="2000"></div>
+        <div class="field"><label for="carYears">Durée de remboursement (années)</label><input id="carYears" type="number" min="1" max="10" step="1" value="4"></div>
+        <div class="field"><label for="carRate">Taux annuel estimé (%)</label><input id="carRate" type="number" min="0" max="40" step=".1" value="7.9"></div>
+        <div class="field"><label for="carInsurance">Assurance / mois ($)</label><input id="carInsurance" type="number" min="0" step="10" value="180"></div>
+        <div class="field"><label for="carGas">Essence / mois ($)</label><input id="carGas" type="number" min="0" step="10" value="120"></div>
+        <div class="field"><label for="carMaintenance">Entretien et réparations / mois ($)</label><input id="carMaintenance" type="number" min="0" step="10" value="75"></div>
+        <div class="field"><label for="carOther">Autres frais / mois ($)</label><input id="carOther" type="number" min="0" step="10" value="45"></div>
+      </div>
+      <div class="form-actions"><button class="btn primary" id="calcCar">Calculer mon estimation</button></div>
+    </div>
+    <div class="card"><div class="card-head"><div><h3>Ton budget automobile</h3><div class="card-sub">Simulation indicative, pas une offre de prêt.</div></div></div>
+      <div class="car-result"><small>Coût mensuel estimé</small><div class="big" id="carMonthly">$0</div><p id="carPaymentNote">Inclut le paiement estimé et les frais courants saisis.</p></div>
+      <div class="car-breakdown">
+        <div class="mini-stat"><small>Paiement du véhicule</small><b id="carPayment">$0</b></div>
+        <div class="mini-stat"><small>Frais courants</small><b id="carRunning">$0</b></div>
+        <div class="mini-stat"><small>Coût total sur la durée</small><b id="carTotal">$0</b></div>
+        <div class="mini-stat"><small>Mise de fonds</small><b id="carDownOut">$0</b></div>
+      </div>
+      <div class="callout">À vérifier aussi : immatriculation, permis, pneus, stationnement, inspection, taxes, réparations imprévues et coût réel de l'assurance selon le conducteur et le véhicule.</div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-conseils">
+  <div class="page-head"><div><p class="eyebrow">APPRENDRE À SON RYTHME</p><h1>Conseils pratiques 🌱</h1><p>Quelques bases pour prendre des décisions financières réfléchies.</p></div></div>
+  <div class="tips-grid">
+    <article class="tip"><div class="tip-icon">🧭</div><h3>Fais la différence entre besoin et envie</h3><p>Un besoin est essentiel, comme le transport pour aller à l'école ou la nourriture. Une envie peut être importante pour toi, mais elle peut souvent attendre. Les deux ont leur place dans un budget.</p><span class="tag">ORGANISATION</span></article>
+    <article class="tip"><div class="tip-icon">🪴</div><h3>Commence petit</h3><p>Un objectif d'épargne réaliste vaut mieux qu'un plan trop strict. Choisis un montant qui respecte tes besoins, tes dépenses nécessaires et ta situation.</p><span class="tag">ÉPARGNE</span></article>
+    <article class="tip"><div class="tip-icon">🧾</div><h3>Regarde les petites dépenses</h3><p>Un achat récurrent peut sembler peu coûteux. Additionne les frais sur un mois ou une année pour comprendre leur effet sur ton budget.</p><span class="tag">DÉPENSES</span></article>
+    <article class="tip"><div class="tip-icon">🔎</div><h3>Compare le coût total</h3><p>Pour un achat important, compare le prix, les frais d'utilisation, l'entretien, les garanties et les conditions avant de décider.</p><span class="tag">ACHATS IMPORTANTS</span></article>
+    <article class="tip"><div class="tip-icon">🛟</div><h3>Prévois une marge</h3><p>Les dépenses imprévues arrivent. Si tu le peux, garder une petite marge dans ton budget peut éviter de devoir tout réorganiser.</p><span class="tag">PLANIFICATION</span></article>
+    <article class="tip"><div class="tip-icon">🧠</div><h3>Prends ton temps avant d'acheter</h3><p>Pour un achat non essentiel, attends un peu et demande-toi si tu le veux toujours, si tu en as besoin et si le coût correspond à tes priorités.</p><span class="tag">ACHATS RÉFLÉCHIS</span></article>
+  </div>
+  <div class="callout" style="margin-top:18px"><b>À retenir :</b> ce site est un outil éducatif. Les calculs sont des estimations et ne remplacent pas des conseils financiers professionnels. Les revenus bruts ne correspondent pas au salaire net reçu.</div>
+</section>
+<div class="footer">MON ARGENT · Un projet éducatif de littératie financière · Les données restent dans ce navigateur si le stockage est disponible.</div>
+</main>
+</div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('fr-CA',{style:'currency',currency:'CAD',maximumFractionDigits:2}).format(Number.isFinite(+n)?+n:0);
+const todayISO=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const defaultData={
+ wage:16.10,hours:15,weeks:4.33,otherIncome:0,plannedSavings:70,
+ expenses:[
+  {id:1,name:'Lunch',category:'🍔 Nourriture',amount:12.5,date:todayISO()},
+  {id:2,name:'Autobus',category:'🚌 Transport',amount:8,date:todayISO()},
+  {id:3,name:'Sortie avec des amis',category:'🎉 Sorties',amount:24,date:todayISO()}
+ ],
+ goals:[
+  {id:1,name:'Mon fonds pour mes projets',target:1000,current:250,emoji:'🌷'},
+  {id:2,name:'Un nouvel ordinateur',target:1500,current:400,emoji:'💻'}
+ ]
+};
+let data=JSON.parse(JSON.stringify(defaultData));
+try{const saved=localStorage.getItem('monArgentData');if(saved){const parsed=JSON.parse(saved);if(parsed&&Array.isArray(parsed.expenses)&&Array.isArray(parsed.goals))data={...data,...parsed}}}catch(e){}
+function persist(){try{localStorage.setItem('monArgentData',JSON.stringify(data))}catch(e){}}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>t.classList.remove('show'),2300)}
+function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===name));window.scrollTo({top:0,behavior:'smooth'});if(name==='voiture')calcCar()}
+document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function monthlyIncome(){return Math.max(0,+data.wage||0)*Math.max(0,+data.hours||0)*Math.max(0,+data.weeks||0)+Math.max(0,+data.otherIncome||0)}
+function totalExpenses(){return data.expenses.reduce((s,e)=>s+(+e.amount||0),0)}
+function renderIncome(){['wage','hours','weeks','otherIncome'].forEach(k=>$(k).value=data[k]??0);$('weeklyIncome').textContent=money(data.wage*data.hours);$('monthlyIncome').textContent=money(monthlyIncome());$('yearlyIncome').textContent=money(monthlyIncome()*12)}
+function renderExpenses(){
+ const total=totalExpenses();$('expenseTotal').textContent=money(total);$('expenseCount').textContent=data.expenses.length;
+ const rows=[...data.expenses].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
+ $('expenseTable').innerHTML=rows.length?rows.map(e=>`<tr><td><b>${escapeHTML(e.name)}</b></td><td>${escapeHTML(e.category)}</td><td>${escapeHTML(e.date)}</td><td><b>${money(e.amount)}</b></td><td><button class="delete" data-delete-expense="${e.id}" aria-label="Supprimer ${escapeHTML(e.name)}">Supprimer</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">Aucune dépense. Ajoute ton premier achat ci-dessus.</td></tr>';
+ document.querySelectorAll('[data-delete-expense]').forEach(b=>b.addEventListener('click',()=>{data.expenses=data.expenses.filter(e=>e.id!==+b.dataset.deleteExpense);persist();renderAll();toast('Dépense supprimée')}));
+ const recent=[...data.expenses].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).slice(0,4);
+ $('recentActivity').innerHTML=recent.length?recent.map(e=>`<div class="activity-row"><div class="activity-icon">${escapeHTML((e.category||'✨').split(' ')[0])}</div><div class="activity-info"><b>${escapeHTML(e.name)}</b><small>${escapeHTML(e.category)} · ${escapeHTML(e.date)}</small></div><div class="amount negative">−${money(e.amount)}</div></div>`).join(''):'<div class="empty">Aucune dépense enregistrée pour le moment.</div>';
+}
+function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderGoals(){
+ $('goalList').innerHTML=data.goals.length?data.goals.map(g=>{const pct=Math.min(100,Math.max(0,g.current/g.target*100||0));return `<div class="goal"><div class="goal-top"><div class="goal-name"><div class="goal-emoji">${escapeHTML(g.emoji||'✨')}</div><div><b>${escapeHTML(g.name)}</b><small>Objectif d'épargne</small></div></div><div class="goal-number">${money(g.current)}<small>sur ${money(g.target)}</small></div></div><div class="track"><div class="fill save" style="width:${pct}%"></div></div><div class="goal-bottom"><span>${Math.round(pct)} % atteint</span><b>${money(Math.max(0,g.target-g.current))} à économiser</b></div><div class="form-actions"><button class="btn" data-add-goal="${g.id}">+ Ajouter 25 $</button><button class="btn" data-edit-goal="${g.id}">Modifier le montant</button><button class="delete" data-remove-goal="${g.id}">Supprimer</button></div></div>`}).join(''):'<div class="empty">Aucun objectif pour l'instant. Crée ton premier objectif ci-dessus.</div>';
+ document.querySelectorAll('[data-add-goal]').forEach(b=>b.onclick=()=>{const g=data.goals.find(x=>x.id===+b.dataset.addGoal);g.current=Math.min(g.target,g.current+25);persist();renderAll();toast('25 $ ajoutés à ton objectif')});
+ document.querySelectorAll('[data-edit-goal]').forEach(b=>b.onclick=()=>{const g=data.goals.find(x=>x.id===+b.dataset.editGoal);const v=prompt('Combien as-tu économisé au total pour « '+g.name+' » ? (en dollars)',g.current);if(v!==null&&v.trim()!==''&&Number.isFinite(+v)&&+v>=0){g.current=+v;persist();renderAll();toast('Objectif mis à jour')}});
+ document.querySelectorAll('[data-remove-goal]').forEach(b=>b.onclick=()=>{if(confirm('Supprimer cet objectif ?')){data.goals=data.goals.filter(g=>g.id!==+b.dataset.removeGoal);persist();renderAll()}});
+}
+function renderDashboard(){
+ const inc=monthlyIncome(),exp=totalExpenses(),sav=Math.max(0,+data.plannedSavings||0),remain=inc-exp-sav;
+ $('statIncome').textContent=money(inc);$('statExpenses').textContent=money(exp);$('statSavings').textContent=money(sav);$('statRemaining').textContent=money(remain);$('statRemaining').className=remain<0?'negative':'';
+ $('barIncomeLabel').textContent=money(inc);$('barExpenseLabel').textContent=money(exp);$('barSaveLabel').textContent=money(sav);
+ $('barIncome').style.width='100%';$('barExpense').style.width=(inc>0?Math.min(100,exp/inc*100):0)+'%';$('barSave').style.width=(inc>0?Math.min(100,sav/inc*100):0)+'%';
+ const pct=inc>0?Math.min(100,Math.round(exp/inc*100)):0;$('donutPercent').textContent=pct+'%';const expEnd=inc>0?Math.min(100,exp/inc*100):0;const saveEnd=inc>0?Math.min(100,expEnd+sav/inc*100):0;
+ $('donut').style.background=`conic-gradient(#d79b96 0 ${expEnd}%, #b99ac6 ${expEnd}% ${saveEnd}%, #7c9e8a ${saveEnd}% 100%)`;
+}
+function renderAll(){renderIncome();renderExpenses();renderGoals();renderDashboard()}
+['wage','hours','weeks','otherIncome'].forEach(k=>$(k).addEventListener('input',()=>{data[k]=Math.max(0,+$(k).value||0);renderIncome();renderDashboard()}));
+$('saveIncome').addEventListener('click',()=>{['wage','hours','weeks','otherIncome'].forEach(k=>data[k]=Math.max(0,+$(k).value||0));persist();renderAll();toast('Revenus enregistrés')});
+$('expenseForm').addEventListener('submit',e=>{e.preventDefault();const amount=+$('expenseAmount').value;if(!Number.isFinite(amount)||amount<=0){toast('Entre un montant valide');return}data.expenses.push({id:Date.now(),name:$('expenseName').value.trim(),category:$('expenseCategory').value,amount,date:$('expenseDate').value||todayISO()});persist();e.target.reset();$('expenseDate').value=todayISO();renderAll();toast('Dépense ajoutée')});
+$('clearExpenses').addEventListener('click',()=>{if(confirm('Effacer toutes les dépenses enregistrées ?')){data.expenses=[];persist();renderAll();toast('Historique effacé')}});
+$('goalForm').addEventListener('submit',e=>{e.preventDefault();const target=+$('goalTarget').value,current=+$('goalCurrent').value;if(target<=0||current<0){toast('Vérifie les montants');return}const name=$('goalName').value.trim();data.goals.push({id:Date.now(),name,target,current,emoji:['🌷','💻','✈️','🎓','🚲','🎧'][data.goals.length%6]});persist();e.target.reset();$('goalCurrent').value=0;renderAll();toast('Objectif créé')});
+function val(id){return Math.max(0,+$(id).value||0)}
+function calcCar(){
+ const price=val('carPrice'),down=Math.min(price,val('carDown')),principal=price-down,years=Math.max(1,Math.min(10,val('carYears')||1)),rate=val('carRate')/100/12,n=years*12;
+ const payment=principal===0?0:rate===0?principal/n:principal*rate/(1-Math.pow(1+rate,-n));
+ const running=val('carInsurance')+val('carGas')+val('carMaintenance')+val('carOther'),monthly=payment+running;
+ $('carMonthly').textContent=money(monthly);$('carPayment').textContent=money(payment);$('carRunning').textContent=money(running);$('carTotal').textContent=money(payment*n+running*n+down);$('carDownOut').textContent=money(down);
+ $('carPaymentNote').textContent=`Paiement estimé sur ${n} mois, plus les frais courants que tu as saisis.`;
+}
+$('calcCar').addEventListener('click',()=>{calcCar();toast('Estimation mise à jour')});
+['carPrice','carDown','carYears','carRate','carInsurance','carGas','carMaintenance','carOther'].forEach(k=>$(k).addEventListener('input',calcCar));
+$('resetBtn').addEventListener('click',()=>{if(confirm('Recommencer avec les exemples de démonstration ? Tes modifications actuelles seront effacées.')){data=JSON.parse(JSON.stringify(defaultData));persist();renderAll();calcCar();toast('Données de démonstration restaurées')}});
+$('today').textContent=new Intl.DateTimeFormat('fr-CA',{day:'numeric',month:'long',year:'numeric'}).format(new Date());
+$('expenseDate').value=todayISO();
+renderAll();calcCar();
+</script>
+</body>
+</html>
