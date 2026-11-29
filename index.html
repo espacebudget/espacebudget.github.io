@@ -298,7 +298,14 @@ function renderAll(){renderIncome();renderExpenses();renderGoals();renderDashboa
     renderDashboard();
   });
 });
-$('saveIncome').addEventListener('click',()=>{['wage','hours','weeks','otherIncome'].forEach(k=>data[k]=Math.max(0,+$(k).value||0));persist();renderAll();toast('Revenus enregistrés')});
+$('saveIncome').addEventListener('click',()=>{
+  ['wage','hours','weeks','otherIncome'].forEach(k=>{
+    data[k] = parseAmount($(k).value);
+  });
+  persist();
+  renderAll();
+  toast('Revenus enregistrés');
+});
 $('expenseForm').addEventListener('submit',e=>{e.preventDefault();const amount = parseAmount($('expenseAmount').value);if(!Number.isFinite(amount)||amount<=0){toast('Entre un montant valide');return}data.expenses.push({id:Date.now(),name:$('expenseName').value.trim(),category:$('expenseCategory').value,amount,date:$('expenseDate').value||todayISO()});persist();e.target.reset();$('expenseDate').value=todayISO();renderAll();toast('Dépense ajoutée')});
 $('clearExpenses').addEventListener('click',()=>{if(confirm('Effacer toutes les dépenses enregistrées ?')){data.expenses=[];persist();renderAll();toast('Historique effacé')}});
 $('goalForm').addEventListener('submit', e => {
