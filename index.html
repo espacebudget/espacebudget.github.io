@@ -167,16 +167,13 @@ function parseAmount(value) {
 }
 const todayISO=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const defaultData={
- wage:16.10,hours:15,weeks:4.33,otherIncome:0,plannedSavings:70,
- expenses:[
-  {id:1,name:'Lunch',category:'🍔 Nourriture',amount:12.5,date:todayISO()},
-  {id:2,name:'Autobus',category:'🚌 Transport',amount:8,date:todayISO()},
-  {id:3,name:'Sortie avec des amis',category:'🎉 Sorties',amount:24,date:todayISO()}
- ],
- goals:[
-  {id:1,name:'Mon fonds pour mes projets',target:1000,current:250,emoji:'🌷'},
-  {id:2,name:'Un nouvel ordinateur',target:1500,current:400,emoji:'💻'}
- ]
+  wage:0,
+  hours:0,
+  weeks:4.33,
+  otherIncome:0,
+  plannedSavings:0,
+  expenses:[],
+  goals:[]
 };
 let data = JSON.parse(JSON.stringify(defaultData));
 
