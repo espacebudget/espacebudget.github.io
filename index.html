@@ -174,9 +174,52 @@ const defaultData={
   {id:2,name:'Un nouvel ordinateur',target:1500,current:400,emoji:'💻'}
  ]
 };
-let data=JSON.parse(JSON.stringify(defaultData));
-try{const saved=localStorage.getItem('monArgentData');if(saved){const parsed=JSON.parse(saved);if(parsed&&Array.isArray(parsed.expenses)&&Array.isArray(parsed.goals))data={...data,...parsed}}}catch(e){}
-function persist(){try{localStorage.setItem('monArgentData',JSON.stringify(data))}catch(e){}}
+let data = JSON.parse(JSON.stringify(defaultData));
+
+try {
+  const saved = localStorage.getItem('monArgentData');
+
+  if (saved) {
+    const parsed = JSON.parse(saved);
+
+    if (parsed && Array.isArray(parsed.expenses) && Array.isArray(parsed.goals)) {
+      data = { ...defaultData, ...parsed };
+
+      // Enlever les anciennes dépenses d'exemple
+      data.expenses = data.expenses.filter(e =>
+        !['Lunch', 'Autobus', 'Sortie avec des amis'].includes(e.name)
+      );
+
+      // Enlever les anciens objectifs d'exemple
+      data.goals = data.goals.filter(g =>
+        !['Mon fonds pour mes projets', 'Un nouvel ordinateur'].includes(g.name)
+      );
+
+      // Enlever les anciens revenus préremplis
+      if (
+        Number(data.wage) === 16.10 &&
+        Number(data.hours) === 15 &&
+        Number(data.plannedSavings) === 70
+      ) {
+        data.wage = 0;
+        data.hours = 0;
+        data.plannedSavings = 0;
+      }
+
+      localStorage.setItem('monArgentData', JSON.stringify(data));
+    }
+  }
+} catch (e) {
+  data = JSON.parse(JSON.stringify(defaultData));
+}
+
+function persist() {
+  try {
+    localStorage.setItem('monArgentData', JSON.stringify(data));
+  } catch (e) {
+    console.error('Erreur de sauvegarde', e);
+  }
+}
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>t.classList.remove('show'),2300)}
 function showPage(name){
   const page = document.getElementById('page-' + name);
