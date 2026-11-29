@@ -286,7 +286,14 @@ function renderDashboard(){
  $('donut').style.background=`conic-gradient(#d79b96 0 ${expEnd}%, #b99ac6 ${expEnd}% ${saveEnd}%, #7c9e8a ${saveEnd}% 100%)`;
 }
 function renderAll(){renderIncome();renderExpenses();renderGoals();renderDashboard()}
-['wage','hours','weeks','otherIncome'].forEach(k=>$(k).addEventListener('input',()=>{data[k]=Math.max(0,+$(k).value||0);renderIncome();renderDashboard()}));
+['wage', 'hours', 'weeks', 'otherIncome'].forEach(k => {
+  $(k).addEventListener('input', () => {
+    data[k] = parseAmount($(k).value);
+    persist();
+    updateIncomeDisplay();
+    renderDashboard();
+  });
+});
 $('saveIncome').addEventListener('click',()=>{['wage','hours','weeks','otherIncome'].forEach(k=>data[k]=Math.max(0,+$(k).value||0));persist();renderAll();toast('Revenus enregistrés')});
 $('expenseForm').addEventListener('submit',e=>{e.preventDefault();const amount=+$('expenseAmount').value;if(!Number.isFinite(amount)||amount<=0){toast('Entre un montant valide');return}data.expenses.push({id:Date.now(),name:$('expenseName').value.trim(),category:$('expenseCategory').value,amount,date:$('expenseDate').value||todayISO()});persist();e.target.reset();$('expenseDate').value=todayISO();renderAll();toast('Dépense ajoutée')});
 $('clearExpenses').addEventListener('click',()=>{if(confirm('Effacer toutes les dépenses enregistrées ?')){data.expenses=[];persist();renderAll();toast('Historique effacé')}});
