@@ -161,6 +161,10 @@
 <script>
 const $=id=>document.getElementById(id);
 const money=n=>new Intl.NumberFormat('fr-CA',{style:'currency',currency:'CAD',maximumFractionDigits:2}).format(Number.isFinite(+n)?+n:0);
+function parseAmount(value) {
+  const number = Number(String(value).replace(',', '.'));
+  return Number.isFinite(number) ? Math.max(0, number) : 0;
+}
 const todayISO=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const defaultData={
  wage:16.10,hours:15,weeks:4.33,otherIncome:0,plannedSavings:70,
